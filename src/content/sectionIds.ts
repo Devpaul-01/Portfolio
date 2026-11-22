@@ -113,3 +113,15 @@ export const llmGatewaySectionIds: SectionEntry[] = [
   { id: "llmgateway-limits", label: "§05 HONEST LIMITS" },
   { id: "llmgateway-closing", label: "§05 SOURCE" },
 ];
+
+export const dryRunSectionIds: SectionEntry[] = [
+  { id: "dryrun-hero", label: "§06 DRYRUN" },
+  { id: "dryrun-problem", label: "§06 THE PROBLEM" },
+  { id: "dryrun-tour", label: "§06 THE PRODUCT" },
+  { id: "dryrun-architecture", label: "§06 ARCHITECTURE" },
+  { id: "dryrun-jobs", label: "§06 BACKGROUND JOBS" },
+  { id: "dryrun-stories", label: "§06 ENGINEERING DECISIONS" },
+  { id: "dryrun-tests", label: "§06 CORRECTNESS" },
+  { id: "dryrun-limits", label: "§06 HONEST LIMITS" },
+  { id: "dryrun-closing", label: "§06 SOURCE" },
+];
