@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" width="1200" height="690" role="img" aria-labelledby="t d">
+<title id="t">DryRun system architecture</title>
+<desc id="d">An Expo React Native client talks over HTTPS to an Express API process. The API enforces workspace scoping, claims an idempotency key in Redis, runs the live-turn service with schema validation, a single retry and a neutral fallback, and uses atomic Postgres functions for session message ordering and billing reconciliation. A separate worker process runs five BullMQ queues with twenty-one handlers and seven cron schedules. Both processes use PostgreSQL on Supabase as the system of record and Redis for queues, the budget script, idempotency claims and key cooldown, and both send AI calls to a self-hosted LLM gateway that fans out to upstream providers. Flutterwave sends payment webhooks to the API, and a private Supabase Realtime channel pushes persona status back to the client.</desc>
+<defs><style>
+.bg{fill:#ffffff}
+.title{font:600 28px Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;fill:#14181c}
+.sub{font:400 15px Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;fill:#5b6470}
+.h{font:600 15px Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;fill:#12482f}
+.hd{font:600 15px Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;fill:#14181c}
+.hp{font:600 15px Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;fill:#4a1d0e}
+.s{font:400 12px Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;fill:#3d4650}
+.sp{font:400 12px Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;fill:#5a3524}
+.lbl{font:500 12px Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;fill:#5b6470}
+.it{font:italic 400 13px Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;fill:#1f5a3c}
+.mono{font:500 11.5px 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;fill:#14181c}
+.monog{font:500 11.5px 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;fill:#1f6f4a}
+.monop{font:500 11.5px 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;fill:#9c3a18}
+.stage{fill:#e4efe9;stroke:#1f6f4a;stroke-width:1.5}
+.panel{fill:#f4f8f5;stroke:#1f6f4a;stroke-width:1.8}
+.store{fill:#f3e9da;stroke:#9a6b23;stroke-width:1.6}
+.ext{fill:#f4f2ec;stroke:#8a919b;stroke-width:1.5;stroke-dasharray:6 5}
+.app{fill:#ffffff;stroke:#14181c;stroke-width:1.6}
+.rej{fill:#f9ece6;stroke:#d9603a;stroke-width:1.4}
+.ok{fill:#c9e2d4;stroke:#1f6f4a;stroke-width:1.4}
+.note{fill:#f1eee6;stroke:#a9a395;stroke-width:1.5;stroke-dasharray:6 5}
+.ar{stroke:#1f6f4a;stroke-width:2;fill:none}
+.arr{stroke:#d9603a;stroke-width:1.6;fill:none}
+.ard{stroke:#6b7480;stroke-width:1.8;fill:none;stroke-dasharray:5 4}
+</style><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1f6f4a" stroke-width="1.8"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#d9603a" stroke-width="1.8"/></marker><marker id="ad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#6b7480" stroke-width="1.8"/></marker></defs>
+<rect class="bg" width="1200" height="690"/>
+<text class="title" x="40" y="38">DryRun system architecture</text>
+<text class="sub" x="40" y="62">One repository, two Node.js processes, AI calls through a self-hosted gateway.</text>
+<rect class="app" x="40" y="130" width="220" height="120" rx="8"/>
+<text class="hd" x="150" y="162" text-anchor="middle">Mobile client</text>
+<text class="s" x="150" y="184" text-anchor="middle">Expo + React Native</text>
+<text class="s" x="150" y="202" text-anchor="middle">TanStack Query, Zustand</text>
+<text class="s" x="150" y="220" text-anchor="middle">expo-router</text>
+<rect class="ext" x="40" y="330" width="220" height="70" rx="8"/>
+<text class="hd" x="150" y="360" text-anchor="middle">Flutterwave</text>
+<text class="s" x="150" y="380" text-anchor="middle">payments and webhooks</text>
+<rect class="panel" x="330" y="110" width="420" height="330" rx="10"/>
+<text class="h" x="350" y="138">API process &#183; Express + TypeScript</text>
+<rect class="stage" x="350" y="156" width="380" height="44" rx="6"/>
+<text class="hd" x="366" y="175">Auth and workspace scoping</text>
+<text class="s" x="366" y="191">application code is the real authorization boundary</text>
+<rect class="stage" x="350" y="210" width="380" height="44" rx="6"/>
+<text class="hd" x="366" y="229">Idempotency claim</text>
+<text class="s" x="366" y="245">Redis SET NX, so a retried request can't double-submit</text>
+<rect class="stage" x="350" y="264" width="380" height="44" rx="6"/>
+<text class="hd" x="366" y="283">Live turn service</text>
+<text class="s" x="366" y="299">Zod schema, then one retry, then a neutral fallback</text>
+<rect class="stage" x="350" y="318" width="380" height="44" rx="6"/>
+<text class="hd" x="366" y="337">Ordered session writes</text>
+<text class="s" x="366" y="353">an atomic Postgres function allocates each sequence_index</text>
+<rect class="stage" x="350" y="372" width="380" height="44" rx="6"/>
+<text class="hd" x="366" y="391">Billing reconciliation</text>
+<text class="s" x="366" y="407">one atomic function, matched on the exact tx_ref</text>
+<rect class="panel" x="330" y="470" width="420" height="190" rx="10"/>
+<text class="h" x="350" y="498">Worker process &#183; BullMQ</text>
+<text class="s" x="350" y="516">5 queues, 21 handlers, 7 cron schedules registered at startup</text>
+<rect class="stage" x="350" y="530" width="182" height="30" rx="5"/>
+<text class="mono" x="441" y="549" text-anchor="middle">ai-derivative &#183; 8</text>
+<rect class="stage" x="548" y="530" width="182" height="30" rx="5"/>
+<text class="mono" x="639" y="549" text-anchor="middle">persona-ingestion &#183; 6</text>
+<rect class="stage" x="350" y="568" width="182" height="30" rx="5"/>
+<text class="mono" x="441" y="587" text-anchor="middle">billing &#183; 3</text>
+<rect class="stage" x="548" y="568" width="182" height="30" rx="5"/>
+<text class="mono" x="639" y="587" text-anchor="middle">notifications &#183; 15</text>
+<rect class="stage" x="350" y="606" width="182" height="30" rx="5"/>
+<text class="mono" x="441" y="625" text-anchor="middle">maintenance &#183; 2</text>
+<text class="lbl" x="548" y="626">name &#183; worker concurrency</text>
+<rect class="store" x="860" y="110" width="300" height="140" rx="8"/>
+<text class="hd" x="880" y="138">PostgreSQL (Supabase)</text>
+<text class="s" x="880" y="160">system of record, 17 migrations</text>
+<text class="s" x="880" y="178">atomic RPCs, RLS enabled</text>
+<text class="s" x="880" y="196">private Realtime channel for persona status</text>
+<text class="s" x="880" y="214">the client uses it only for Realtime and sign-in</text>
+<rect class="ext" x="860" y="280" width="300" height="110" rx="8"/>
+<text class="hd" x="880" y="308">Self-hosted LLM gateway</text>
+<text class="s" x="880" y="330">one request per call, carrying a model chain</text>
+<text class="s" x="880" y="348">called by both the API and the worker</text>
+<text class="s" x="880" y="366">failover and key rotation happen inside</text>
+<rect class="ext" x="860" y="420" width="300" height="48" rx="8"/>
+<text class="hd" x="880" y="441">Upstream LLM providers</text>
+<text class="s" x="880" y="457">Cerebras, Groq, OpenAI and others</text>
+<rect class="store" x="860" y="500" width="300" height="130" rx="8"/>
+<text class="hd" x="880" y="528">Redis</text>
+<text class="s" x="880" y="550">BullMQ queues, atomic budget script</text>
+<text class="s" x="880" y="568">idempotency claims</text>
+<text class="s" x="880" y="586">gateway-key cooldown (401/403 only)</text>
+<path d="M260 190 L330 190" class="ar" marker-end="url(#ah)"/>
+<text class="lbl" x="295" y="182" text-anchor="middle">HTTPS</text>
+<path d="M260 365 L330 365" class="ard" marker-end="url(#ad)"/>
+<text class="lbl" x="295" y="357" text-anchor="middle">webhook</text>
+<path d="M750 185 L860 185" class="ar" marker-end="url(#ah)"/>
+<path d="M750 335 L860 335" class="ar" marker-end="url(#ah)"/>
+<path d="M1010 390 L1010 420" class="ar" marker-end="url(#ah)"/>
+<path d="M750 420 H805 V530 H860" class="ar" marker-end="url(#ah)"/>
+<path d="M750 565 L860 565" class="ar" marker-end="url(#ah)"/>
+<path d="M1010 110 V92 H150 V130" class="ard" marker-end="url(#ad)"/>
+<text class="lbl" x="580" y="86" text-anchor="middle">Realtime: persona status</text>
+<rect class="note" x="40" y="470" width="250" height="100" rx="8"/>
+<text class="hd" x="56" y="496">Deployment shape</text>
+<text class="s" x="56" y="518">No Dockerfile yet. The API and worker</text>
+<text class="s" x="56" y="536">run directly under Node, separately or</text>
+<text class="s" x="56" y="554">together via start:all.</text>
+</svg>
