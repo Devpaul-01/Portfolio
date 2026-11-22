@@ -6,6 +6,7 @@ import StudyHubProject from "../projects/StudyHubProject";
 import AgentBrokerProject from "../projects/AgentBrokerProject";
 import FounderSalesProject from "../projects/FounderSalesProject";
 import LlmGatewayProject from "../projects/LlmGatewayProject";
+import DryRunProject from "../projects/DryRunProject";
 import Contact from "../sections/Contact";
 import { contact, identity } from "../content/portfolioContent";
 import { projects } from "../content/projectsIndexContent";
@@ -15,11 +16,18 @@ import {
   agentBrokerSectionIds,
   founderSalesSectionIds,
   llmGatewaySectionIds,
+  dryRunSectionIds,
   type SectionEntry,
 } from "../content/sectionIds";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
-type Slug = "kith" | "studyhub" | "agent-broker" | "foundersales" | "llm-gateway";
+type Slug =
+  | "kith"
+  | "studyhub"
+  | "agent-broker"
+  | "foundersales"
+  | "llm-gateway"
+  | "dryrun";
 
 // One entry per case study. The Project components are the existing
 // fragments, unchanged; this map is the only place that pairs a route with
@@ -41,6 +49,10 @@ const registry: Record<
   "llm-gateway": {
     Component: LlmGatewayProject,
     sectionIds: llmGatewaySectionIds,
+  },
+  dryrun: {
+    Component: DryRunProject,
+    sectionIds: dryRunSectionIds,
   },
 };
 
