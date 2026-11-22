@@ -22,12 +22,14 @@ import { links as studyHubLinks, hero as studyHubHero } from "./studyHubContent"
 import { links as agentBrokerLinks } from "./agentBrokerContent";
 import { links as founderSalesLinks } from "./foundersalesContent";
 import { links as llmGatewayLinks } from "./llmGatewayContent";
+import { links as dryRunLinks } from "./dryrunContent";
 
 import kithHeroImage from "../assets/dashboard-full-overview.png";
 import studyHubHeroImage from "../assets/system-architecture.png";
 import agentBrokerImage from "../assets/agent-broker-architecture.svg";
 import founderSalesHeroImage from "../assets/home-dashboard.png";
 import llmGatewayHeroImage from "../assets/llmgw-dashboard.png";
+import dryRunCardImage from "../assets/dryrun-card.png";
 
 export interface ProjectHighlight {
   text: string;
@@ -42,7 +44,13 @@ export interface ProjectStat {
 }
 
 export interface ProjectSummary {
-  slug: "kith" | "studyhub" | "agent-broker" | "foundersales" | "llm-gateway";
+  slug:
+    | "kith"
+    | "studyhub"
+    | "agent-broker"
+    | "foundersales"
+    | "llm-gateway"
+    | "dryrun";
   index: string; // "01"
   featured: boolean;
   eyebrow: string;
@@ -79,7 +87,7 @@ export interface ProjectSummary {
 
 export const projectsSection = {
   eyebrow: "§00 PROJECTS",
-  heading: "Five projects, built solo. Each one a different kind of hard.",
+  heading: "Six projects, built solo. Each one a different kind of hard.",
   intro:
     "Each case study goes into the architecture, the decisions behind it, and the parts that are honestly not finished.",
 };
@@ -417,5 +425,72 @@ export const projects: ProjectSummary[] = [
     liveDemo: llmGatewayLinks.liveDemo,
     ciBadge: llmGatewayLinks.ciBadge,
     ciWorkflow: llmGatewayLinks.ciWorkflow,
+  },
+  {
+    slug: "dryrun",
+    index: "06",
+    featured: true,
+    eyebrow: "CASE STUDY 06",
+    title: "DryRun",
+    engineeringSubtitle: "Validated AI Output & Database-Enforced Correctness",
+    // Hook: dryrunContent.stories (AI output / data integrity / AI platform).
+    tagline:
+      "How I made an AI-driven practice loop safe to put in front of users: every model response is schema-validated with one retry and a neutral fallback, message ordering and payments are enforced by atomic Postgres functions, and every AI call goes through my own gateway.",
+    // dryrunContent.hero.subhead, shortened.
+    summary:
+      "A sales-practice simulator. Rehearse a hard conversation against an AI buyer built from your own product, then get a six-axis score, a coaching debrief and an exact before-and-after on a retry. The API, a background worker and an Expo mobile client live in one repository.",
+    // A single portrait screen: the featured card's image column is tall and
+    // narrow, and object-cover would crop a multi-phone composite badly.
+    image: dryRunCardImage,
+    imageAlt:
+      "A DryRun live practice session on a phone: interest, trust and confusion meters above a conversation between the user and an AI buyer",
+    // dryrunContent: backend/package.json, frontend/README.md, ARCHITECTURE.md.
+    stack: [
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "PostgreSQL (Supabase)",
+      "Redis",
+      "BullMQ",
+      "React Native (Expo)",
+    ],
+    highlights: [
+      {
+        text: "Untrusted AI output: each turn's response is parsed through a Zod schema with bounded state deltas, retried once, and replaced by a neutral fallback if the retry fails, so a malformed answer never reaches the user.",
+        source: "stories.items[0]",
+      },
+      {
+        text: "Database-enforced integrity: message ordering and payment reconciliation are single atomic Postgres functions, and the payment one matches on the exact transaction reference, not the most recent pending subscription.",
+        source: "stories.items[1]",
+      },
+      {
+        text: "One gateway for every AI call: failover and key rotation live in my self-hosted gateway, while the app keeps an atomic Redis budget, one connection-level retry, and a cooldown set only when its own key is rejected.",
+        source: "stories.items[2]",
+      },
+    ],
+    stats: [
+      {
+        value: "21",
+        label: "job handlers across 5 BullMQ queues and 7 cron schedules",
+        source: "stats[0], stats[1], stats[2]",
+      },
+      {
+        value: "82",
+        label: "backend tests, 4 of them against a real Postgres in CI",
+        source: "stats[4]",
+      },
+      {
+        value: "17",
+        label: "numbered SQL migrations, replayed from empty by the billing test",
+        source: "stats[3]",
+      },
+    ],
+    // dryrunContent.hero.statusNote, shortened.
+    status: "Built solo. Not hosted, so there is no live demo.",
+    statusDetail:
+      "No Dockerfile and no declared license either. The case study's Honest Limits section lists the gaps.",
+    github: dryRunLinks.github,
+    // No liveDemo: DryRun is not deployed (dryrunContent.hero.statusNote).
+    ciBadges: dryRunLinks.ciBadges,
   },
 ];
