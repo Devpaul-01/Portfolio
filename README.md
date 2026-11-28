@@ -25,7 +25,7 @@ npm run build      # type-check is separate: npx tsc --noEmit -p tsconfig.app.js
 - `src/sections/<project>/` has one component per case-study section; `src/projects/` composes them.
 - `src/content/sectionIds.ts` drives the scroll-tracking nav.
 - Every figure shown for Agent Broker, LLM Gateway and DryRun is checked against the repo (tests, docs, CI, source constants) and links to its source. Where something is a local benchmark or demo data rather than a production number, the page says so.
-- The LLM Gateway diagrams in `src/assets/llm-gateway-*.svg` are hand-authored SVG, and its console screenshots (`llmgw-*.png`) are demo data, not production traffic.
+- The LLM Gateway diagrams in `src/assets/llm-gateway-*.svg` are hand-authored SVG, and its console screenshots (`llmgw-*.webp`) are demo data, not production traffic.
 - DryRun's architecture diagram (`dryrun-architecture.svg`) is hand-authored SVG. Its screenshots (`dryrun-*.png`) are downscaled captures of the mobile app from the DryRun repo's `docs/screenshots`; `dryrun-hero.png` is a composite of three of them.
 
 Built with React, TypeScript, Vite and Tailwind. Deployed on Vercel.
