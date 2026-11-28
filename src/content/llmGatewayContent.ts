@@ -5,10 +5,11 @@
 // Every factual claim below was checked against the repository at
 // github.com/Devpaul-01/llm-gateway (source, tests, ARCHITECTURE.md,
 // SECURITY.md, CI config). Where a claim rests on a test, the test file is
-// linked next to it. Nothing here is an adoption figure or a production
-// benchmark: the project is self-hosted, is not run as a hosted service, and
-// the numbers it does report come from a local demo harness against a mock
-// upstream, labelled as such wherever they appear.
+// linked next to it. The gateway is self-hosted and is the AI routing layer
+// behind StudyHub, which is live in production with real traffic. It is not
+// offered as a hosted service, and no traffic or uptime figures are published
+// here: the numbers it does report come from tests and a local demo harness
+// against a mock upstream, labelled as such wherever they appear.
 
 import shotDashboard from "../assets/llmgw-dashboard.webp";
 import shotProviders from "../assets/llmgw-providers.webp";
@@ -79,7 +80,7 @@ export const hero = {
   subhead:
     "llm-gateway is a self-hostable Go reverse proxy between an application and twelve LLM providers. Change one thing, base_url, and the app gains automatic failover across models, providers and API keys; a correctness-first response cache; and per-project rate, concurrency and token-budget limits enforced atomically in Redis before any provider is contacted. It ships with a React admin console and a no-API-key demo mode that lets you kill the primary provider on purpose.",
   statusNote:
-    "Open source (MIT) and self-hosted. It is not run as a hosted service, so there are no production traffic figures here. The numbers on this page come from the test suite and a local demo harness against a mock upstream, and are labelled as such.",
+    "Open source (MIT) and self-hosted. It is the AI routing layer behind StudyHub, which is live in production with real traffic. I don't publish traffic figures for it here: the numbers on this page come from the test suite and a local demo harness against a mock upstream, and are labelled as such.",
   buildCommand:
     "docker compose -f docker-compose.yml -f docker-compose.demo.yml up --build",
   statusFootnote:
@@ -567,8 +568,8 @@ export const limits = {
       body: "The proxied surface is POST /v1/chat/completions and GET /v1/models. There are no embeddings, image generation or other endpoints.",
     },
     {
-      title: "Self-hosted, with no production claims",
-      body: "The project is not run as a hosted service handling third-party traffic, so this page makes no uptime or adoption claims. The metrics shown are demo and test data.",
+      title: "Self-hosted, with no published traffic figures",
+      body: "The gateway runs behind StudyHub, which is live in production, but it is not offered as a hosted service for third parties, so this page makes no uptime or adoption claims. The metrics shown are demo and test data.",
     },
   ],
 };

@@ -1,4 +1,4 @@
-import { experience } from "../content/portfolioContent";
+import { education, experience } from "../content/portfolioContent";
 import SectionHeading from "../components/SectionHeading";
 
 export default function Experience() {
@@ -42,6 +42,17 @@ export default function Experience() {
               </ul>
             </article>
           ))}
+        </div>
+
+        <div className="mt-12 max-w-3xl border-t border-ledger-line pt-8">
+          <p className="font-mono text-xs tracking-wide text-slate">EDUCATION</p>
+          <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+            <h3 className="font-display text-lg font-medium text-ink sm:text-xl">
+              {education.degree} <span className="text-slate">&middot; {education.school}</span>
+            </h3>
+            <p className="font-mono text-xs tracking-wide text-slate">{education.period}</p>
+          </div>
+          <p className="mt-1 text-sm text-ink/80">{education.detail}</p>
         </div>
       </div>
     </section>

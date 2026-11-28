@@ -79,6 +79,13 @@ export const experience = {
   ],
 };
 
+export const education = {
+  degree: "BSc Computer Science",
+  school: "Federal University of Technology, Akure (FUTA)",
+  period: "Expected 2028",
+  detail: "CGPA 4.0 / 5.0",
+};
+
 export const writing = {
   eyebrow: "TECHNICAL WRITING",
   heading: "Notes from building these.",
