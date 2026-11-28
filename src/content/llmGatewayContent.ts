@@ -10,15 +10,15 @@
 // the numbers it does report come from a local demo harness against a mock
 // upstream, labelled as such wherever they appear.
 
-import shotDashboard from "../assets/llmgw-dashboard.png";
-import shotProviders from "../assets/llmgw-providers.png";
-import shotRequests from "../assets/llmgw-requests.png";
-import shotProjects from "../assets/llmgw-projects.png";
-import shotProjectDetail from "../assets/llmgw-project-detail.png";
-import shotTokenGate from "../assets/llmgw-token-gate.png";
-import shotNewProject from "../assets/llmgw-new-project-modal.png";
-import shotAddCredential from "../assets/llmgw-add-credential-modal.png";
-import shotNewKey from "../assets/llmgw-new-gateway-key-modal.png";
+import shotDashboard from "../assets/llmgw-dashboard.webp";
+import shotProviders from "../assets/llmgw-providers.webp";
+import shotRequests from "../assets/llmgw-requests.webp";
+import shotProjects from "../assets/llmgw-projects.webp";
+import shotProjectDetail from "../assets/llmgw-project-detail.webp";
+import shotTokenGate from "../assets/llmgw-token-gate.webp";
+import shotNewProject from "../assets/llmgw-new-project-modal.webp";
+import shotAddCredential from "../assets/llmgw-add-credential-modal.webp";
+import shotNewKey from "../assets/llmgw-new-gateway-key-modal.webp";
 import diagramArchitecture from "../assets/llm-gateway-architecture.svg";
 import diagramLifecycle from "../assets/llm-gateway-lifecycle.svg";
 

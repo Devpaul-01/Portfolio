@@ -1,12 +1,12 @@
 import { Link, Navigate, useParams } from "react-router-dom";
-import { useMemo, type ComponentType } from "react";
+import { lazy, Suspense, useMemo, type ComponentType } from "react";
 import LedgerRule from "../components/LedgerRule";
-import KithProject from "../projects/KithProject";
-import StudyHubProject from "../projects/StudyHubProject";
-import AgentBrokerProject from "../projects/AgentBrokerProject";
-import FounderSalesProject from "../projects/FounderSalesProject";
-import LlmGatewayProject from "../projects/LlmGatewayProject";
-import DryRunProject from "../projects/DryRunProject";
+const KithProject = lazy(() => import("../projects/KithProject"));
+const StudyHubProject = lazy(() => import("../projects/StudyHubProject"));
+const AgentBrokerProject = lazy(() => import("../projects/AgentBrokerProject"));
+const FounderSalesProject = lazy(() => import("../projects/FounderSalesProject"));
+const LlmGatewayProject = lazy(() => import("../projects/LlmGatewayProject"));
+const DryRunProject = lazy(() => import("../projects/DryRunProject"));
 import Contact from "../sections/Contact";
 import { contact, identity } from "../content/portfolioContent";
 import { projects } from "../content/projectsIndexContent";
@@ -120,7 +120,9 @@ export default function ProjectPage() {
       </nav>
 
       <main>
-        <Component />
+        <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
+          <Component />
+        </Suspense>
 
         {/* Next-project footer. Replaces the "§0N NEXT PROJECT" dividers,
             which marked a seam between stacked projects that no longer

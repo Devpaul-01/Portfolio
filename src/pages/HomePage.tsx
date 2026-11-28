@@ -1,6 +1,7 @@
 import About from "../sections/About";
 import Skills from "../sections/Skills";
-import OwnershipAndMotivation from "../sections/OwnershipAndMotivation";
+import Experience from "../sections/Experience";
+import Writing from "../sections/Writing";
 import PortfolioHero from "../sections/PortfolioHero";
 import Projects from "../sections/Projects";
 import Contact from "../sections/Contact";
@@ -29,9 +30,10 @@ export default function HomePage() {
       <main>
         <PortfolioHero />
         <About />
+        <Experience />
         <Skills />
-        <OwnershipAndMotivation />
         <Projects />
+        <Writing />
         <Contact />
       </main>
     </div>

@@ -29,3 +29,23 @@ npm run build      # type-check is separate: npx tsc --noEmit -p tsconfig.app.js
 - DryRun's architecture diagram (`dryrun-architecture.svg`) is hand-authored SVG. Its screenshots (`dryrun-*.png`) are downscaled captures of the mobile app from the DryRun repo's `docs/screenshots`; `dryrun-hero.png` is a composite of three of them.
 
 Built with React, TypeScript, Vite and Tailwind. Deployed on Vercel.
+
+## Development
+
+```bash
+npm install
+npm run dev      # local dev server
+npm run lint     # oxlint
+npm run build    # type-check + production build
+```
+
+CI (`.github/workflows/ci.yml`) runs the type-check, lint and build on every push and pull request.
+
+### Where things live
+
+- `src/content/` — all copy and data (identity, About, Experience, Writing, case studies).
+- `src/sections/` — homepage sections (Hero, About, Experience, Skills, Projects, Writing, Contact).
+- `src/projects/` — one component per case study, lazy-loaded per route.
+- `public/resume.pdf` — the resume served by the Resume button.
+- `public/og.png`, `robots.txt`, `sitemap.xml` — link previews and SEO. The site URL in `index.html`, `robots.txt` and `sitemap.xml` should be updated if a custom domain is added.
+- `src/assets/` — diagrams, stored as WebP at a maximum of 2400px.

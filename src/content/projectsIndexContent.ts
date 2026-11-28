@@ -24,12 +24,12 @@ import { links as founderSalesLinks } from "./foundersalesContent";
 import { links as llmGatewayLinks } from "./llmGatewayContent";
 import { links as dryRunLinks } from "./dryrunContent";
 
-import kithHeroImage from "../assets/dashboard-full-overview.png";
-import studyHubHeroImage from "../assets/system-architecture.png";
+import kithHeroImage from "../assets/dashboard-full-overview.webp";
+import studyHubHeroImage from "../assets/system-architecture.webp";
 import agentBrokerImage from "../assets/agent-broker-architecture.svg";
-import founderSalesHeroImage from "../assets/home-dashboard.png";
-import llmGatewayHeroImage from "../assets/llmgw-dashboard.png";
-import dryRunCardImage from "../assets/dryrun-card.png";
+import founderSalesHeroImage from "../assets/home-dashboard.webp";
+import llmGatewayHeroImage from "../assets/llmgw-dashboard.webp";
+import dryRunCardImage from "../assets/dryrun-card.webp";
 
 export interface ProjectHighlight {
   text: string;
@@ -89,7 +89,7 @@ export const projectsSection = {
   eyebrow: "§00 PROJECTS",
   heading: "Six projects, built solo. Each one a different kind of hard.",
   intro:
-    "Each case study goes into the architecture, the decisions behind it, and the parts that are honestly not finished.",
+    "Short on time? Start with agent-broker and llm-gateway. Each case study covers the architecture, the decisions behind it, and the parts that are honestly not finished.",
 };
 
 export const projects: ProjectSummary[] = [
@@ -203,7 +203,7 @@ export const projects: ProjectSummary[] = [
         source: "numbers.stats[0]",
       },
       {
-        value: "18",
+        value: "20",
         label: "documented architecture decision records",
         source: "numbers.stats[2]",
       },

@@ -12,12 +12,12 @@
 // performance benchmark: DryRun is not deployed as a hosted service, there is
 // no live demo, and nothing in the repository measures real-world results.
 
-import shotReplay from "../assets/dryrun-replay.png";
-import shotWizard from "../assets/dryrun-session-wizard.png";
-import shotNewBuyer from "../assets/dryrun-new-buyer.png";
-import shotProgress from "../assets/dryrun-progress.png";
-import shotPlaybook from "../assets/dryrun-playbook.png";
-import shotHero from "../assets/dryrun-hero.png";
+import shotReplay from "../assets/dryrun-replay.webp";
+import shotWizard from "../assets/dryrun-session-wizard.webp";
+import shotNewBuyer from "../assets/dryrun-new-buyer.webp";
+import shotProgress from "../assets/dryrun-progress.webp";
+import shotPlaybook from "../assets/dryrun-playbook.webp";
+import shotHero from "../assets/dryrun-hero.webp";
 import diagramArchitecture from "../assets/dryrun-architecture.svg";
 
 const REPO = "https://github.com/Devpaul-01/Dryrun";

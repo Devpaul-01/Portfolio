@@ -12,9 +12,8 @@ export const identity = {
   handle: "DevPaul",
   title: "Software Engineer — Backend & Distributed Systems",
   location: "Oyo State, Nigeria",
-  workPreference: "100% Remote (Global Contractor Framework / Deel)",
-  level:
-    "Open to Global Remote Roles & Contractor Contracts (Full-Time Availability)",
+  workPreference: "Open to remote roles & contract work",
+  level: "Backend Engineering Intern at BirthdayMessaging",
 };
 
 // -- links --------------------------------------------------------------
@@ -22,11 +21,12 @@ export const identity = {
 export const contact = {
   email: "oluwaseyiogunsola90@gmail.com",
   github: "https://github.com/Devpaul-01",
-  linkedin: "https://www.linkedin.com/in/dev-paul-697727376/",
+  linkedin: "https://www.linkedin.com/in/ogunsola-toluwase-697727376/",
   // Resume — drop the actual PDF at public/resume.pdf (not src/assets/ —
   // public/ files are served at a stable direct URL, which a resume link
   // needs). The button below activates automatically once the file exists.
   resumeHref: "/resume.pdf",
+  devto: "https://dev.to/oluwaseyi_ogunsola_691294",
   resumeAvailable: true,
 };
 
@@ -35,9 +35,69 @@ export const contact = {
 export const about = {
   eyebrow: "ABOUT",
   paragraphs: [
-    "I am a backend software engineer specializing in Node.js, TypeScript, and Python. I focus on designing and deploying fault-tolerant backend infrastructures where relational data correctness under heavy concurrency matters far more than simple CRUD functionality.",
-    "I build software designed around real-world distributed system failure modes. Agent Broker, the project I would start with, is a published library that keeps a shared budget and circuit breaker correct across independent processes in two languages. LLM Gateway applies the same atomic-admission thinking to LLM traffic: an open-source Go reverse proxy with provider failover, a correctness-first cache and per-project cost limits. Kith, below them, grew from a manual, error-prone financial tracking challenge within my own extended family into a fully production-ready, multi-tenant ledger architecture. I designed, engineered, and deployed the entire ecosystem independently from the data layer up.",
-    "Operating globally as an autonomous independent contractor, I am looking to integrate into distributed product teams handling complex data integrity, multi-provider API orchestration, and background processing systems. I offer plug-and-play legal flexibility via contractor frameworks with zero operational overhead for your company.",
+    "I'm a backend engineer based in Oyo State, Nigeria. I care about systems that stay correct when things go wrong: concurrent requests, retries, crashed processes and providers that fail halfway through a response. Right now I'm a backend engineering intern at BirthdayMessaging, where I built the backend for their new mobile app from scratch, working directly with the founder.",
+    "Kith came from something real. My extended family tracks a rotating monthly contribution toward my grandmother's care in a WhatsApp group, with one person tallying who has paid by hand. I kept thinking about how easily that could quietly go wrong, so I built a multi-tenant ledger with append-only entries, idempotent writes and atomic disputes instead of trusting a group chat with something that matters.",
+    "The same thinking runs through my other work. Agent Broker is a published npm library, with matching TypeScript and Python implementations, that keeps a shared budget and circuit breaker correct across independent processes. LLM Gateway is a self-hosted Go gateway that routes across twelve LLM providers with failure-aware recovery. I design, build, test and document each one myself, and I say plainly what isn't finished.",
+    "I'm open to remote roles and contract work. If your team deals with data integrity, background processing or LLM infrastructure, I'd like to hear about it.",
+  ],
+};
+
+export const experience = {
+  eyebrow: "EXPERIENCE",
+  heading: "Where I'm working now.",
+  roles: [
+    {
+      company: "BirthdayMessaging",
+      title: "Backend Engineering Intern",
+      period: "Oct 2026 \u2013 Present",
+      summary:
+        "Building the backend for a new mobile app based on the company's existing Facebook birthday-messaging Chrome extension, published on the Chrome Web Store. One of two engineers on the mobile product, working directly with the founder alongside a React Native frontend engineer.",
+      bullets: [
+        {
+          label: "Backend architecture",
+          text: "Built the mobile backend from scratch using asynchronous FastAPI, SQLAlchemy 2.0 and PostgreSQL, with JWT authentication and single-use refresh-token rotation that revokes the entire session when a token is reused or expires.",
+        },
+        {
+          label: "Reliable scheduling",
+          text: "Designed a dual-pass reminder scheduler protected by PostgreSQL advisory locks and per-reminder, per-year idempotency records to prevent duplicate execution across independent scheduling passes.",
+        },
+        {
+          label: "Payments & infrastructure",
+          text: "Implemented PayPal Orders API payment capture with webhook-confirmed activation, Cloudflare R2 presigned uploads, and Redis-backed rate limiting with an in-memory fallback.",
+        },
+        {
+          label: "Technical ownership",
+          text: "Challenged an infeasible initial mobile scope and helped shape the scheduler-plus-approval-queue design. Also drove the adoption of R2 over base64 photo uploads and Redis for rate limiting.",
+        },
+        {
+          label: "Existing product reliability",
+          text: "Audited the published Chrome extension and fixed a silent direct-message failure, three unimplemented PayPal functions, and 32 tests that passed without validating expected behavior.",
+        },
+      ],
+      stack: ["FastAPI", "SQLAlchemy 2.0", "PostgreSQL", "Redis", "JWT", "PayPal", "Cloudflare R2"],
+    },
+  ],
+};
+
+export const writing = {
+  eyebrow: "TECHNICAL WRITING",
+  heading: "Notes from building these.",
+  items: [
+    {
+      title: "Designing agent-broker: Collision-Safe Redis Keys, Budget Integrity, and Broker-Derived Delegation Identities",
+      blurb: "Atomic admission control, collision-safe Redis key design, and broker-enforced sub-agent delegation.",
+      href: "https://dev.to/oluwaseyi_ogunsola_691294/designing-agent-broker-collision-safe-redis-keys-budget-integrity-and-zero-trust-delegation-npl",
+    },
+    {
+      title: "Reengineering Family Finance: Building Financial Integrity Into Kith",
+      blurb: "Database-enforced ledger integrity, atomic workflows, and idempotent writes under concurrency.",
+      href: "https://dev.to/oluwaseyi_ogunsola_691294/reengineering-family-finance-building-financial-integrity-into-kith-1lf0",
+    },
+    {
+      title: "Not All AI Provider Failures Are the Same: Building a Fault-Aware LLM Fallback System",
+      blurb: "Failure classification and targeted recovery strategies for LLM providers.",
+      href: "https://dev.to/oluwaseyi_ogunsola_691294/not-all-ai-provider-failures-are-the-same-building-a-fault-aware-llm-fallback-system-31a3",
+    },
   ],
 };
 
@@ -136,7 +196,7 @@ export const portfolioHero = {
   handleNote: "GitHub: DevPaul",
   headline: "Backend software engineer building resilient, high-concurrency infrastructure.",
   subhead:
-    "I design and deploy backend systems\u2014focusing on database transactional atomicity, distributed safety, async task processing, and robust isolation filters. Below is Agent Broker, the project I want you to inspect first: a Redis-backed admission gate published on npm, in TypeScript and Python.",
+    "I design and deploy backend systems\u2014focusing on database atomicity, distributed safety, async processing and reliable LLM infrastructure. If you only have a few minutes, start with Agent Broker and LLM Gateway below.",
 };
 
 // -- closing / contact section -------------------------------------------

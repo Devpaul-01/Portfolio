@@ -6,20 +6,20 @@
 // one consistent portfolio, and so StudyHub can be split into its own
 // project file later without restructuring.
 
-import studyhubSystemArchitecture from "../assets/system-architecture.png";
-import studyhubOnboardingMatchPreview from "../assets/onboarding-match-preview.png";
-import studyhubConnectionsCompatibility from "../assets/connections-compatibility.png";
-import studyhubThreadAiMention from "../assets/thread-ai-mention.png";
-import studyhubHomeworkMarketplace from "../assets/homework-marketplace.png";
-import studyhubLeaderboardRank from "../assets/leaderboard-rank.png";
-import studyhubRefreshTokenRotation from "../assets/refresh-token-rotation.png";
-import studyhubAnnotatedReputationLedger from "../assets/annotated-reputation-ledger.png";
-import studyhubNotificationFanout from "../assets/notification-fanout.png";
-import studyhubAiProviderRouting from "../assets/ai-provider-routing.png";
-import studyhubCacheSplitPattern from "../assets/cache-split-pattern.png";
-import studyhubAnnotatedLeaderboardCache from "../assets/annotated-leaderboard-cache.png";
-import studyhubWebsocketPresence from "../assets/websocket-presence.png";
-import studyhubReliabilityLockingReconciliation from "../assets/reliability-locking-reconciliation.png";
+import studyhubSystemArchitecture from "../assets/system-architecture.webp";
+import studyhubOnboardingMatchPreview from "../assets/onboarding-match-preview.webp";
+import studyhubConnectionsCompatibility from "../assets/connections-compatibility.webp";
+import studyhubThreadAiMention from "../assets/thread-ai-mention.webp";
+import studyhubHomeworkMarketplace from "../assets/homework-marketplace.webp";
+import studyhubLeaderboardRank from "../assets/leaderboard-rank.webp";
+import studyhubRefreshTokenRotation from "../assets/refresh-token-rotation.webp";
+import studyhubAnnotatedReputationLedger from "../assets/annotated-reputation-ledger.webp";
+import studyhubNotificationFanout from "../assets/notification-fanout.webp";
+import studyhubAiProviderRouting from "../assets/ai-provider-routing.webp";
+import studyhubCacheSplitPattern from "../assets/cache-split-pattern.webp";
+import studyhubAnnotatedLeaderboardCache from "../assets/annotated-leaderboard-cache.webp";
+import studyhubWebsocketPresence from "../assets/websocket-presence.webp";
+import studyhubReliabilityLockingReconciliation from "../assets/reliability-locking-reconciliation.webp";
 
 // -- links --------------------------------------------------------------
 

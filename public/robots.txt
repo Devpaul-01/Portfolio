@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://portfolio-five-orcin-3go8vhmpm0.vercel.app/sitemap.xml

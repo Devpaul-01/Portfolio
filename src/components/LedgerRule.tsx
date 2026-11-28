@@ -42,7 +42,7 @@ export default function LedgerRule({
   }, [sectionIds]);
 
   return (
-    <div
+    <header
       className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300 ${
         scrolled
           ? "border-ledger-line bg-paper/90 backdrop-blur-md"
@@ -75,6 +75,6 @@ export default function LedgerRule({
           </a>
         </div>
       </div>
-    </div>
+    </header>
   );
 }

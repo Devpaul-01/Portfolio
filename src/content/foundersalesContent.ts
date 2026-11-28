@@ -2,25 +2,25 @@
 // Extracted verbatim from FOUNDERSALES_PORTFOLIO_INTEGRATION.md §6.
 // Image files must exist in src/assets/ with the exact names imported below.
 
-import fsHomeDashboard from "../assets/home-dashboard.png";
-import fsVoiceProfile from "../assets/voice-profile-detail.png";
-import fsOpportunitiesList from "../assets/opportunities-list.png";
-import fsOpportunityIntel from "../assets/opportunity-detail-ai-intel.png";
-import fsPipelineKanban from "../assets/pipeline-kanban.png";
-import fsPracticeLive from "../assets/practice-live-session.png";
-import fsPracticeMonologue from "../assets/practice-session-replay-monologue.png";
-import fsCalendarPrep from "../assets/calendar-event-prep-tab.png";
-import fsCalendarSignals from "../assets/calendar-event-signals-tab.png";
-import fsMetricsOverview from "../assets/metrics-overview.png";
-import fsMetricsPipeline from "../assets/metrics-pipeline.png";
-import fsInsightsPatterns from "../assets/insights-patterns.png";
+import fsHomeDashboard from "../assets/home-dashboard.webp";
+import fsVoiceProfile from "../assets/voice-profile-detail.webp";
+import fsOpportunitiesList from "../assets/opportunities-list.webp";
+import fsOpportunityIntel from "../assets/opportunity-detail-ai-intel.webp";
+import fsPipelineKanban from "../assets/pipeline-kanban.webp";
+import fsPracticeLive from "../assets/practice-live-session.webp";
+import fsPracticeMonologue from "../assets/practice-session-replay-monologue.webp";
+import fsCalendarPrep from "../assets/calendar-event-prep-tab.webp";
+import fsCalendarSignals from "../assets/calendar-event-signals-tab.webp";
+import fsMetricsOverview from "../assets/metrics-overview.webp";
+import fsMetricsPipeline from "../assets/metrics-pipeline.webp";
+import fsInsightsPatterns from "../assets/insights-patterns.webp";
 
 import fsSystemOverview from "../assets/fs-system-overview.svg";
 import fsAiGatewayClient from "../assets/fs-ai-gateway-client.svg";
 import fsCrossInstance from "../assets/fs-cross-instance-coordination.svg";
-import fsCostGating from "../assets/fs-calendar-cost-gating.png";
-import fsQueueTopology from "../assets/fs-queue-topology.png";
-import fsVoiceMemoPipeline from "../assets/fs-voice-memo-pipeline.png";
+import fsCostGating from "../assets/fs-calendar-cost-gating.webp";
+import fsQueueTopology from "../assets/fs-queue-topology.webp";
+import fsVoiceMemoPipeline from "../assets/fs-voice-memo-pipeline.webp";
 
 export const links = {
   github: "https://github.com/Devpaul-01/Foundersales",

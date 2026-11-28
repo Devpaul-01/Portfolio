@@ -2,23 +2,23 @@
 // Section components stay presentational — this is the single file to edit
 // when revising copy or moving this page into another portfolio.
 
-import dashboardFullOverview from "../assets/dashboard-full-overview.png";
-import membersProxyRoles from "../assets/members-proxy-roles.png";
-import recordContributionProxy from "../assets/record-contribution-proxy.png";
-import ledgerMultiCurrency from "../assets/ledger-multi-currency.png";
-import duplicateDetection from "../assets/duplicate-detection.png";
-import proofVerification from "../assets/proof-verification.png";
-import tasksList from "../assets/tasks-list.png";
-import disputeResolutionDetail from "../assets/dispute-resolution-detail.png";
-import diagramLedgerLifecycle from "../assets/diagram-ledger-lifecycle.png";
-import auditLog from "../assets/audit-log.png";
-import recurringPoolCycles from "../assets/recurring-pool-cycles.png";
-import cycleOverrideModal from "../assets/cycle-override-modal.png";
-import diagramRecurringPoolLifecycle from "../assets/diagram-recurring-pool-lifecycle.png";
-import bullBoard from "../assets/bull-board.png";
-import diagramNotificationOutbox from "../assets/diagram-notification-outbox.png";
-import notificationInbox from "../assets/notification-inbox.png";
-import diagramSystemOverview from "../assets/diagram-system-overview.png";
+import dashboardFullOverview from "../assets/dashboard-full-overview.webp";
+import membersProxyRoles from "../assets/members-proxy-roles.webp";
+import recordContributionProxy from "../assets/record-contribution-proxy.webp";
+import ledgerMultiCurrency from "../assets/ledger-multi-currency.webp";
+import duplicateDetection from "../assets/duplicate-detection.webp";
+import proofVerification from "../assets/proof-verification.webp";
+import tasksList from "../assets/tasks-list.webp";
+import disputeResolutionDetail from "../assets/dispute-resolution-detail.webp";
+import diagramLedgerLifecycle from "../assets/diagram-ledger-lifecycle.webp";
+import auditLog from "../assets/audit-log.webp";
+import recurringPoolCycles from "../assets/recurring-pool-cycles.webp";
+import cycleOverrideModal from "../assets/cycle-override-modal.webp";
+import diagramRecurringPoolLifecycle from "../assets/diagram-recurring-pool-lifecycle.webp";
+import bullBoard from "../assets/bull-board.webp";
+import diagramNotificationOutbox from "../assets/diagram-notification-outbox.webp";
+import notificationInbox from "../assets/notification-inbox.webp";
+import diagramSystemOverview from "../assets/diagram-system-overview.webp";
 
 // -- links --------------------------------------------------------------
 

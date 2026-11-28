@@ -1,0 +1,49 @@
+import { experience } from "../content/portfolioContent";
+import SectionHeading from "../components/SectionHeading";
+
+export default function Experience() {
+  return (
+    <section id="experience" className="border-b border-ledger-line py-16 sm:py-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading eyebrow={experience.eyebrow} heading={experience.heading} />
+
+        <div className="mt-10 space-y-12">
+          {experience.roles.map((role) => (
+            <article key={role.company} className="max-w-3xl">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                <h3 className="font-display text-xl font-medium text-ink sm:text-2xl">
+                  {role.title} <span className="text-slate">&middot; {role.company}</span>
+                </h3>
+                <p className="font-mono text-xs tracking-wide text-slate">{role.period}</p>
+              </div>
+
+              <p className="mt-3 text-sm leading-relaxed text-ink/80 sm:text-[15px]">
+                {role.summary}
+              </p>
+
+              <ul className="mt-5 space-y-3">
+                {role.bullets.map((b) => (
+                  <li key={b.label} className="text-sm leading-relaxed text-ink/80 sm:text-[15px]">
+                    <span className="font-medium text-ink">{b.label}: </span>
+                    {b.text}
+                  </li>
+                ))}
+              </ul>
+
+              <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies used">
+                {role.stack.map((t) => (
+                  <li
+                    key={t}
+                    className="border border-ledger-line px-2 py-1 font-mono text-[11px] text-slate"
+                  >
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -13,9 +13,10 @@ export interface SectionEntry {
 export const homeSectionIds: SectionEntry[] = [
   { id: "portfolio-hero", label: "§00 PROFILE" },
   { id: "about", label: "§00 ABOUT" },
+  { id: "experience", label: "§00 EXPERIENCE" },
   { id: "skills", label: "§00 SKILLS" },
-  { id: "ownership", label: "§00 OWNERSHIP" },
   { id: "projects", label: "§00 PROJECTS" },
+  { id: "writing", label: "§00 WRITING" },
   { id: "contact", label: "§00 CONTACT" },
 ];
 
