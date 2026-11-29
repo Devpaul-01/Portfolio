@@ -12,8 +12,8 @@ export const identity = {
   handle: "DevPaul",
   title: "Software Engineer — Backend & Distributed Systems",
   location: "Oyo State, Nigeria",
-  workPreference: "Open to remote roles & contract work",
-  level: "Backend Engineering Intern at BirthdayMessaging",
+  workPreference: "Open to full-time roles, remote & contract work",
+  level: "AI Engineer at Drytis · Backend Intern at BirthdayMessaging",
 };
 
 // -- links --------------------------------------------------------------
@@ -35,17 +35,35 @@ export const contact = {
 export const about = {
   eyebrow: "ABOUT",
   paragraphs: [
-    "I'm a backend engineer based in Oyo State, Nigeria. I care about systems that stay correct when things go wrong: concurrent requests, retries, crashed processes and providers that fail halfway through a response. Right now I'm a backend engineering intern at BirthdayMessaging, where I built the backend for their new mobile app from scratch, working directly with the founder.",
+    "I'm a backend engineer based in Oyo State, Nigeria. I care about systems that stay correct when things go wrong: concurrent requests, retries, crashed processes and providers that fail halfway through a response. I work as an AI engineer at Drytis and as a backend engineering intern at BirthdayMessaging, where I built the backend for their new mobile app from scratch, working directly with the founder. I do this alongside a BSc in Computer Science at FUTA.",
     "Kith came from something real. My extended family tracks a rotating monthly contribution toward my grandmother's care in a WhatsApp group, with one person tallying who has paid by hand. I kept thinking about how easily that could quietly go wrong, so I built a multi-tenant ledger with append-only entries, idempotent writes and atomic disputes instead of trusting a group chat with something that matters.",
     "The same thinking runs through my other work. Agent Broker is a published npm library, with matching TypeScript and Python implementations, that keeps a shared budget and circuit breaker correct across independent processes. LLM Gateway is a self-hosted Go gateway that routes across twelve LLM providers with failure-aware recovery. I design, build, test and document each one myself, and I say plainly what isn't finished.",
-    "I'm open to remote roles and contract work. If your team deals with data integrity, background processing or LLM infrastructure, I'd like to hear about it.",
+    "I'm open to full-time roles, remote work and contract work, and I'm already working alongside my degree. If your team deals with data integrity, background processing or LLM infrastructure, I'd like to hear about it.",
   ],
 };
 
-export const experience = {
+export type ExperienceRole = {
+  company: string;
+  title: string;
+  period: string;
+  summary?: string;
+  bullets?: { label: string; text: string }[];
+  stack?: string[];
+};
+
+export const experience: {
+  eyebrow: string;
+  heading: string;
+  roles: ExperienceRole[];
+} = {
   eyebrow: "EXPERIENCE",
   heading: "Where I'm working now.",
   roles: [
+    {
+      company: "Drytis",
+      title: "AI Engineer",
+      period: "Nov 2026 \u2013 Present",
+    },
     {
       company: "BirthdayMessaging",
       title: "Backend Engineering Intern",

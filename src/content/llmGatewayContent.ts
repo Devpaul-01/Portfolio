@@ -6,7 +6,7 @@
 // github.com/Devpaul-01/llm-gateway (source, tests, ARCHITECTURE.md,
 // SECURITY.md, CI config). Where a claim rests on a test, the test file is
 // linked next to it. The gateway is self-hosted and is the AI routing layer
-// behind StudyHub, a deployed platform still in active development. It is not
+// behind StudyHub, which has real (though not yet consistent) traffic. It is not
 // offered as a hosted service, and no traffic or uptime figures are published
 // here: the numbers it does report come from tests and a local demo harness
 // against a mock upstream, labelled as such wherever they appear.
@@ -80,7 +80,7 @@ export const hero = {
   subhead:
     "llm-gateway is a self-hostable Go reverse proxy between an application and twelve LLM providers. Change one thing, base_url, and the app gains automatic failover across models, providers and API keys; a correctness-first response cache; and per-project rate, concurrency and token-budget limits enforced atomically in Redis before any provider is contacted. It ships with a React admin console and a no-API-key demo mode that lets you kill the primary provider on purpose.",
   statusNote:
-    "Open source (MIT) and self-hosted. It is the AI routing layer behind StudyHub, a deployed platform still in active development. I don't publish traffic figures for it here: the numbers on this page come from the test suite and a local demo harness against a mock upstream, and are labelled as such.",
+    "Open source (MIT) and self-hosted. It is the AI routing layer behind StudyHub, which has real (though not yet consistent) traffic. I don't publish traffic figures for it here: the numbers on this page come from the test suite and a local demo harness against a mock upstream, and are labelled as such.",
   buildCommand:
     "docker compose -f docker-compose.yml -f docker-compose.demo.yml up --build",
   statusFootnote:
@@ -569,7 +569,7 @@ export const limits = {
     },
     {
       title: "Self-hosted, with no published traffic figures",
-      body: "The gateway runs behind StudyHub, a deployed platform still in development, and it is not offered as a hosted service for third parties, so this page makes no uptime or adoption claims. The metrics shown are demo and test data.",
+      body: "The gateway runs behind StudyHub, which has real (though not yet consistent) traffic, and it is not offered as a hosted service for third parties, so this page makes no uptime or adoption claims. The metrics shown are demo and test data.",
     },
   ],
 };

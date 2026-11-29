@@ -17,21 +17,26 @@ export default function Experience() {
                 <p className="font-mono text-xs tracking-wide text-slate">{role.period}</p>
               </div>
 
-              <p className="mt-3 text-sm leading-relaxed text-ink/80 sm:text-[15px]">
-                {role.summary}
-              </p>
+              {role.summary && (
+                <p className="mt-3 text-sm leading-relaxed text-ink/80 sm:text-[15px]">
+                  {role.summary}
+                </p>
+              )}
 
+              {(role.bullets ?? []).length > 0 && (
               <ul className="mt-5 space-y-3">
-                {role.bullets.map((b) => (
+                {(role.bullets ?? []).map((b) => (
                   <li key={b.label} className="text-sm leading-relaxed text-ink/80 sm:text-[15px]">
                     <span className="font-medium text-ink">{b.label}: </span>
                     {b.text}
                   </li>
                 ))}
               </ul>
+              )}
 
+              {(role.stack ?? []).length > 0 && (
               <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies used">
-                {role.stack.map((t) => (
+                {(role.stack ?? []).map((t) => (
                   <li
                     key={t}
                     className="border border-ledger-line px-2 py-1 font-mono text-[11px] text-slate"
@@ -40,6 +45,7 @@ export default function Experience() {
                   </li>
                 ))}
               </ul>
+              )}
             </article>
           ))}
         </div>

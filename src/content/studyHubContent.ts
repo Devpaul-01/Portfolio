@@ -66,7 +66,7 @@ export const hero = {
   subhead:
     "StudyHub is a peer-to-peer academic platform built around one idea: reputation earned by helping other students should be the platform's actual currency. A Q&A feed with bookmarks, a connections-based social graph, group chat, a homework help marketplace, and a multi-provider AI assistant, all reinforcing the same reputation system. This page is a walk-through of the engineering behind it.",
   statusNote:
-    "Deployed and still in active development, without a consistent user base yet: I'm continuing to fix bugs and ship new features. The write-up below documents the system as it stands today.",
+    "Live with real traffic, though not yet consistent because I'm still actively developing it: I'm continuing to fix bugs and ship new features. The write-up below documents the system as it stands today.",
   image: studyhubSystemArchitecture,
   imageAlt:
     "StudyHub system architecture: client, request perimeter, auth chain, application layer, async processing, real-time layer, data layer, and external services",
