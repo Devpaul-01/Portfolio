@@ -12,7 +12,8 @@ export const identity = {
   handle: "DevPaul",
   title: "Software Engineer — Backend & Distributed Systems",
   location: "Oyo State, Nigeria",
-  workPreference: "Open to full-time roles, remote & contract work",
+  workPreference: "Open to full-time, part-time, contract & remote roles",
+  relocation: "Available to relocate immediately for onsite & hybrid roles with visa sponsorship",
   level: "AI Engineer at Drytis · Backend Intern at BirthdayMessaging",
 };
 
@@ -38,7 +39,7 @@ export const about = {
     "I'm a backend engineer based in Oyo State, Nigeria. I care about systems that stay correct when things go wrong: concurrent requests, retries, crashed processes and providers that fail halfway through a response. I work as an AI engineer at Drytis and as a backend engineering intern at BirthdayMessaging, where I built the backend for their new mobile app from scratch, working directly with the founder. I do this alongside a BSc in Computer Science at FUTA.",
     "Kith came from something real. My extended family tracks a rotating monthly contribution toward my grandmother's care in a WhatsApp group, with one person tallying who has paid by hand. I kept thinking about how easily that could quietly go wrong, so I built a multi-tenant ledger with append-only entries, idempotent writes and atomic disputes instead of trusting a group chat with something that matters.",
     "The same thinking runs through my other work. Agent Broker is a published npm library, with matching TypeScript and Python implementations, that keeps a shared budget and circuit breaker correct across independent processes. LLM Gateway is a self-hosted Go gateway that routes across twelve LLM providers with failure-aware recovery. I design, build, test and document each one myself, and I say plainly what isn't finished.",
-    "I'm open to full-time roles, remote work and contract work, and I'm already working alongside my degree. If your team deals with data integrity, background processing or LLM infrastructure, I'd like to hear about it.",
+    "I'm open to full-time, part-time and contract roles, including remote, hybrid and onsite positions, and I can relocate immediately for roles that offer visa sponsorship. I'm able to pause my studies to relocate. If your team deals with data integrity, background processing or LLM infrastructure, I'd like to hear about it.",
   ],
 };
 
@@ -63,6 +64,8 @@ export const experience: {
       company: "Drytis",
       title: "AI Engineer",
       period: "Nov 2026 \u2013 Present",
+      summary:
+        "Joined an AI engineering team that delivers AI solutions to clients on a request-driven basis.",
     },
     {
       company: "BirthdayMessaging",
@@ -95,6 +98,16 @@ export const experience: {
       stack: ["FastAPI", "SQLAlchemy 2.0", "PostgreSQL", "Redis", "JWT", "PayPal", "Cloudflare R2"],
     },
   ],
+};
+
+export const openSource = {
+  project: "pg-boss",
+  description: "Postgres-backed job queue for Node.js (4.1k GitHub stars)",
+  role: "Contributor",
+  prLabel: "Merged pull request #1025",
+  prHref: "https://github.com/timgit/pg-boss/pull/1025",
+  detail:
+    "Fixed dependents of a dead-lettered flow parent staying blocked forever after redrive() by moving dependency rows to the re-created job and flagging it as blocking in one SQL statement. Applied the same fix transactionally on the distributed path, with 4 regression tests (8 cases); merged with 15 passing CI checks.",
 };
 
 export const education = {
