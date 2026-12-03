@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-labelledby="t d"><title id="t">play-agent repair pipeline</title><desc id="d">A failing Playwright test flows through five phases: collect evidence, diagnose, propose, validate and apply and verify. The model is used in diagnose and propose only. Validation and verification are deterministic. A rejected proposal returns to diagnosis once; a verified fix ends as a diff and report for human review, and anything else ends rejected with the test file untouched.</desc>
+<defs><style>.bg{fill:#ffffff}.t{font:600 17px Inter,system-ui,sans-serif;fill:#14181c}.s{font:400 13px Inter,system-ui,sans-serif;fill:#5b6470}.h{font:600 15px Inter,system-ui,sans-serif;fill:#14181c}.m{font:600 12px ui-monospace,Menlo,monospace;fill:#12482f}.r{font:600 12px ui-monospace,Menlo,monospace;fill:#4a1d0e}.box{fill:#f7f5f0;stroke:#d9d4c7;stroke-width:1.5}.llm{fill:#fbe9e0;stroke:#c9764f;stroke-width:1.5}.det{fill:#e3f1e9;stroke:#3f8f67;stroke-width:1.5}.ar{stroke:#14181c;stroke-width:1.6;fill:none}.dash{stroke:#c9764f;stroke-width:1.6;fill:none;stroke-dasharray:6 5}</style><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#14181c"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c9764f"/></marker></defs>
+<rect class="bg" width="1200" height="520"/>
+<text class="t" x="40" y="58">A repair is a chain of checks, with the model in two links</text>
+<text class="s" x="40" y="84">Warm fill = a model call. Green fill = deterministic code.</text>
+<rect class="det" x="40" y="150" width="196" height="120" rx="4"/>
+<text class="h" x="54" y="180">1. Collect evidence</text>
+<text class="s" x="54" y="208">Playwright report,</text>
+<text class="s" x="54" y="228">errors, component source</text>
+<path class="ar" d="M238 210 L273 210" marker-end="url(#a)"/>
+<rect class="llm" x="276" y="150" width="196" height="120" rx="4"/>
+<text class="h" x="290" y="180">2. Diagnose</text>
+<text class="s" x="290" y="208">LLM ranks up to 3</text>
+<text class="s" x="290" y="228">locator candidates</text>
+<path class="ar" d="M474 210 L509 210" marker-end="url(#a)"/>
+<rect class="llm" x="512" y="150" width="196" height="120" rx="4"/>
+<text class="h" x="526" y="180">3. Propose</text>
+<text class="s" x="526" y="208">LLM picks one</text>
+<text class="s" x="526" y="228">allowlisted expression</text>
+<path class="ar" d="M710 210 L745 210" marker-end="url(#a)"/>
+<rect class="det" x="748" y="150" width="196" height="120" rx="4"/>
+<text class="h" x="762" y="180">4. Validate</text>
+<text class="s" x="762" y="208">tree-sitter parses it;</text>
+<text class="s" x="762" y="228">wrong shape = rejected</text>
+<path class="ar" d="M946 210 L981 210" marker-end="url(#a)"/>
+<rect class="det" x="984" y="150" width="196" height="120" rx="4"/>
+<text class="h" x="998" y="180">5. Apply + verify</text>
+<text class="s" x="998" y="208">patch a copy, rerun the</text>
+<text class="s" x="998" y="228">test 3x in the sandbox</text>
+<path class="dash" d="M846 270 L846 320 L374 320 L374 272" marker-end="url(#b)"/>
+<text class="r" x="384" y="342">rejected or unverified: next candidate, then one re-diagnosis</text>
+<text class="m" x="40" y="400">SUCCEEDED  verified fix: a diff and a report for a human to review. Never auto-committed.</text>
+<text class="r" x="40" y="426">REJECTED   candidates exhausted: the test file is left untouched.</text>
+<text class="s" x="40" y="466">The sandbox: one container per run with all capabilities dropped, no-new-privileges and CPU and memory caps,</text>
+<text class="s" x="40" y="488">running as the host user. Its network is a plain bridge: egress is not yet firewalled to one host.</text>
+</svg>
