@@ -126,3 +126,13 @@ export const dryRunSectionIds: SectionEntry[] = [
   { id: "dryrun-limits", label: "§06 HONEST LIMITS" },
   { id: "dryrun-closing", label: "§06 SOURCE" },
 ];
+
+export const playAgentSectionIds: SectionEntry[] = [
+  { id: "playagent-hero", label: "§07 PLAY AGENT" },
+  { id: "playagent-problem", label: "§07 THE PROBLEM" },
+  { id: "playagent-architecture", label: "§07 ARCHITECTURE" },
+  { id: "playagent-stories", label: "§07 ENGINEERING DECISIONS" },
+  { id: "playagent-tests", label: "§07 CORRECTNESS" },
+  { id: "playagent-limits", label: "§07 HONEST LIMITS" },
+  { id: "playagent-closing", label: "§07 SOURCE" },
+];
