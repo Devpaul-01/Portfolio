@@ -13,7 +13,6 @@ export const identity = {
   title: "Software Engineer — Backend & Distributed Systems",
   location: "Oyo State, Nigeria",
   workPreference: "Open to full-time, part-time, contract & remote roles",
-  relocation: "Available to relocate immediately for onsite & hybrid roles with visa sponsorship",
   level: "AI Engineer at Drytis · Backend Intern at BirthdayMessaging",
 };
 
@@ -39,7 +38,7 @@ export const about = {
     "I'm a backend engineer based in Oyo State, Nigeria. I care about systems that stay correct when things go wrong: concurrent requests, retries, crashed processes and providers that fail halfway through a response. I work as an AI engineer at Drytis and as a backend engineering intern at BirthdayMessaging, where I built the backend for their new mobile app from scratch, working directly with the founder. I do this alongside a BSc in Computer Science at FUTA.",
     "Kith came from something real. My extended family tracks a rotating monthly contribution toward my grandmother's care in a WhatsApp group, with one person tallying who has paid by hand. I kept thinking about how easily that could quietly go wrong, so I built a multi-tenant ledger with append-only entries, idempotent writes and atomic disputes instead of trusting a group chat with something that matters.",
     "The same thinking runs through my other work. Agent Broker is a published npm library, with matching TypeScript and Python implementations, that keeps a shared budget and circuit breaker correct across independent processes. LLM Gateway is a self-hosted Go gateway that routes across twelve LLM providers with failure-aware recovery. I design, build, test and document each one myself, and I say plainly what isn't finished.",
-    "I'm open to full-time, part-time and contract roles, including remote, hybrid and onsite positions, and I can relocate immediately for roles that offer visa sponsorship. I'm able to pause my studies to relocate. If your team deals with data integrity, background processing or LLM infrastructure, I'd like to hear about it.",
+    "I'm open to full-time, part-time, contract and remote roles. If your team deals with data integrity, background processing or LLM infrastructure, I'd like to hear about it.",
   ],
 };
 

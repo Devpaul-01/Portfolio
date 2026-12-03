@@ -56,7 +56,6 @@ export default function PortfolioHero() {
           <span className="hidden sm:inline">&middot;</span>
           <span>{identity.level}</span>
         </div>
-        <p className="mt-2 font-mono text-xs tracking-wide text-slate-soft">{identity.relocation}</p>
       </div>
     </section>
   );
