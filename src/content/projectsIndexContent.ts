@@ -23,6 +23,7 @@ import { links as agentBrokerLinks } from "./agentBrokerContent";
 import { links as founderSalesLinks } from "./foundersalesContent";
 import { links as llmGatewayLinks } from "./llmGatewayContent";
 import { links as dryRunLinks } from "./dryrunContent";
+import { links as playAgentLinks } from "./playAgentContent";
 
 import kithHeroImage from "../assets/dashboard-full-overview.webp";
 import studyHubHeroImage from "../assets/system-architecture.webp";
@@ -30,6 +31,7 @@ import agentBrokerImage from "../assets/agent-broker-architecture.svg";
 import founderSalesHeroImage from "../assets/home-dashboard.webp";
 import llmGatewayHeroImage from "../assets/llmgw-dashboard.webp";
 import dryRunCardImage from "../assets/dryrun-card.webp";
+import playAgentCardImage from "../assets/play-agent-card.svg";
 
 export interface ProjectHighlight {
   text: string;
@@ -50,7 +52,8 @@ export interface ProjectSummary {
     | "agent-broker"
     | "foundersales"
     | "llm-gateway"
-    | "dryrun";
+    | "dryrun"
+    | "play-agent";
   index: string; // "01"
   featured: boolean;
   eyebrow: string;
@@ -87,7 +90,7 @@ export interface ProjectSummary {
 
 export const projectsSection = {
   eyebrow: "§00 PROJECTS",
-  heading: "Six projects, built solo. Each one a different kind of hard.",
+  heading: "Seven projects, built solo. Each one a different kind of hard.",
   intro:
     "Short on time? Start with agent-broker and llm-gateway. Each case study covers the architecture, the decisions behind it, and the parts that are honestly not finished.",
 };
@@ -492,5 +495,69 @@ export const projects: ProjectSummary[] = [
     github: dryRunLinks.github,
     // No liveDemo: DryRun is not deployed (dryrunContent.hero.statusNote).
     ciBadges: dryRunLinks.ciBadges,
+  },
+  {
+    slug: "play-agent",
+    index: "07",
+    featured: false,
+    eyebrow: "CASE STUDY 07",
+    title: "play-agent",
+    engineeringSubtitle: "Constrained LLM Repairs & Verified Sandbox Execution",
+    // Hook: playAgentContent.stories (trust boundary / verification / green CI).
+    tagline:
+      "How I let a model repair failing Playwright tests without trusting it: the patch is a locator id plus one allowlisted expression that a parser checks, and a fix only counts after the test passes three times inside a locked-down container.",
+    // playAgentContent.hero.subhead, shortened.
+    summary:
+      "A test-repair agent for stale Playwright locators. The model never writes code. It names one call to replace and one expression, a tree-sitter validator checks both, and the output is a diff and a report for a human to review, never a commit. A hand-rolled nine-phase state machine drives the run, and the unit suite and a real-sandbox end-to-end test run in CI.",
+    image: playAgentCardImage,
+    imageAlt:
+      "The play-agent repair pipeline: collect evidence, diagnose, propose, validate, then apply and verify, with the model used only in diagnose and propose",
+    // playAgentContent: pyproject.toml dependencies, architecture.md (SQLite).
+    stack: [
+      "Python",
+      "Groq",
+      "Docker",
+      "Playwright",
+      "tree-sitter",
+      "SQLite",
+      "Pydantic",
+    ],
+    highlights: [
+      {
+        text: "Model output as a value, not code: a patch is a positional locator id plus an expression that must parse as a chain of 12 allowlisted methods with literal arguments, so assertions have no id to point at.",
+        source: "stories.items[0]",
+      },
+      {
+        text: "A fix is a claim until it is re-run: the patched test must pass three times in a per-run container with all capabilities dropped, and a mixed result counts as a failure.",
+        source: "stories.items[1]",
+      },
+      {
+        text: "A green CI that wasn't: a piped step masked a failing end-to-end test, and making it honest exposed four real defects, each fixed in its own commit with a regression test.",
+        source: "stories.items[2]",
+      },
+    ],
+    stats: [
+      {
+        value: "12",
+        label: "allowlisted locator methods; anything else is rejected",
+        source: "stats[0]",
+      },
+      {
+        value: "9",
+        label: "state-machine phases, three of them terminal",
+        source: "stats[1]",
+      },
+      {
+        value: "3×",
+        label: "verification reruns in the sandbox; mixed results count as a fail",
+        source: "stats[3]",
+      },
+    ],
+    // playAgentContent.hero.statusNote, shortened.
+    status: "Built solo as a tool, not a service. No hosted instance.",
+    statusDetail:
+      "The real-model CI step is nondeterministic and sandbox egress is not yet restricted. The case study's Honest Limits section lists the gaps.",
+    github: playAgentLinks.github,
+    ciBadges: playAgentLinks.ciBadges,
   },
 ];
