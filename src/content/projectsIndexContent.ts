@@ -155,7 +155,7 @@ export const projects: ProjectSummary[] = [
   {
     slug: "kith",
     index: "02",
-    featured: false,
+    featured: true,
     eyebrow: "CASE STUDY 02",
     title: "Kith",
     engineeringSubtitle: "Concurrent Financial Ledger & Async Job Pipeline",
@@ -473,18 +473,18 @@ export const projects: ProjectSummary[] = [
     ],
     stats: [
       {
-        value: "21",
-        label: "job handlers across 5 BullMQ queues and 7 cron schedules",
+        value: "30",
+        label: "job handlers across 5 BullMQ queues and 16 cron schedules",
         source: "stats[0], stats[1], stats[2]",
       },
       {
-        value: "82",
-        label: "backend tests, 4 of them against a real Postgres in CI",
+        value: "428",
+        label: "backend tests, 56 against a real Postgres and 12 against a real Redis in CI",
         source: "stats[4]",
       },
       {
-        value: "17",
-        label: "numbered SQL migrations, replayed from empty by the billing test",
+        value: "33",
+        label: "numbered SQL migrations, replayed from empty by the database tests",
         source: "stats[3]",
       },
     ],
