@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" width="1200" height="690" role="img" aria-labelledby="t d">
 <title id="t">DryRun system architecture</title>
-<desc id="d">An Expo React Native client talks over HTTPS to an Express API process. The API enforces workspace scoping, claims an idempotency key in Redis, runs the live-turn service with schema validation, a single retry and a neutral fallback, and uses atomic Postgres functions for session message ordering and billing reconciliation. A separate worker process runs five BullMQ queues with twenty-one handlers and seven cron schedules. Both processes use PostgreSQL on Supabase as the system of record and Redis for queues, the budget script, idempotency claims and key cooldown, and both send AI calls to a self-hosted LLM gateway that fans out to upstream providers. Flutterwave sends payment webhooks to the API, and a private Supabase Realtime channel pushes persona status back to the client.</desc>
+<desc id="d">An Expo React Native client talks over HTTPS to an Express API process. The API enforces workspace scoping, claims an idempotency key in Redis, runs the live-turn service with schema validation, a single retry and a neutral fallback, and uses atomic Postgres functions for session message ordering and billing reconciliation. A separate worker process runs five BullMQ queues with thirty handlers and sixteen cron schedules. Both processes use PostgreSQL on Supabase as the system of record and Redis for queues, the budget script, idempotency claims and key cooldown, and both send AI calls to a self-hosted LLM gateway that fans out to upstream providers. Flutterwave sends payment webhooks to the API, and a private Supabase Realtime channel pushes persona status back to the client.</desc>
 <defs><style>
 .bg{fill:#ffffff}
 .title{font:600 28px Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;fill:#14181c}
@@ -57,7 +57,7 @@
 <text class="s" x="366" y="407">one atomic function, matched on the exact tx_ref</text>
 <rect class="panel" x="330" y="470" width="420" height="190" rx="10"/>
 <text class="h" x="350" y="498">Worker process &#183; BullMQ</text>
-<text class="s" x="350" y="516">5 queues, 21 handlers, 7 cron schedules registered at startup</text>
+<text class="s" x="350" y="516">5 queues, 30 handlers, 16 cron schedules registered at startup</text>
 <rect class="stage" x="350" y="530" width="182" height="30" rx="5"/>
 <text class="mono" x="441" y="549" text-anchor="middle">ai-derivative &#183; 8</text>
 <rect class="stage" x="548" y="530" width="182" height="30" rx="5"/>
@@ -71,7 +71,7 @@
 <text class="lbl" x="548" y="626">name &#183; worker concurrency</text>
 <rect class="store" x="860" y="110" width="300" height="140" rx="8"/>
 <text class="hd" x="880" y="138">PostgreSQL (Supabase)</text>
-<text class="s" x="880" y="160">system of record, 17 migrations</text>
+<text class="s" x="880" y="160">system of record, 33 migrations</text>
 <text class="s" x="880" y="178">atomic RPCs, RLS enabled</text>
 <text class="s" x="880" y="196">private Realtime channel for persona status</text>
 <text class="s" x="880" y="214">the client uses it only for Realtime and sign-in</text>
