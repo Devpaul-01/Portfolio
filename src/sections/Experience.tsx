@@ -52,23 +52,29 @@ export default function Experience() {
 
         <div className="mt-12 max-w-3xl border-t border-ledger-line pt-8">
           <p className="font-mono text-xs tracking-wide text-slate">OPEN SOURCE</p>
-          <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-            <h3 className="font-display text-lg font-medium text-ink sm:text-xl">
-              {openSource.role} <span className="text-slate">&middot; {openSource.project}</span>
-            </h3>
-            <a
-              href={openSource.prHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-xs tracking-wide text-confirmed underline underline-offset-2"
-            >
-              {openSource.prLabel}
-            </a>
+          <div className="mt-3 space-y-8">
+            {openSource.map((oss) => (
+              <article key={oss.project}>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                  <h3 className="font-display text-lg font-medium text-ink sm:text-xl">
+                    {oss.role} <span className="text-slate">&middot; {oss.project}</span>
+                  </h3>
+                  <a
+                    href={oss.prHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-xs tracking-wide text-confirmed underline underline-offset-2"
+                  >
+                    {oss.prLabel}
+                  </a>
+                </div>
+                <p className="mt-1 text-sm text-slate">{oss.description}</p>
+                <p className="mt-3 text-sm leading-relaxed text-ink/80 sm:text-[15px]">
+                  {oss.detail}
+                </p>
+              </article>
+            ))}
           </div>
-          <p className="mt-1 text-sm text-slate">{openSource.description}</p>
-          <p className="mt-3 text-sm leading-relaxed text-ink/80 sm:text-[15px]">
-            {openSource.detail}
-          </p>
         </div>
 
         <div className="mt-12 max-w-3xl border-t border-ledger-line pt-8">

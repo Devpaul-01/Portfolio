@@ -99,15 +99,26 @@ export const experience: {
   ],
 };
 
-export const openSource = {
-  project: "pg-boss",
-  description: "Postgres-backed job queue for Node.js (4.1k GitHub stars)",
-  role: "Contributor",
-  prLabel: "Merged pull request #1025",
-  prHref: "https://github.com/timgit/pg-boss/pull/1025",
-  detail:
-    "Fixed dependents of a dead-lettered flow parent staying blocked forever after redrive() by moving dependency rows to the re-created job and flagging it as blocking in one SQL statement. Applied the same fix transactionally on the distributed path, with 4 regression tests (8 cases); merged with 15 passing CI checks.",
-};
+export const openSource = [
+  {
+    project: "OpenTelemetry Go",
+    description: "Go API and SDK for OpenTelemetry (6.6k GitHub stars)",
+    role: "Contributor",
+    prLabel: "Merged pull request #9632",
+    prHref: "https://github.com/open-telemetry/opentelemetry-go/pull/9632",
+    detail:
+      "Fixed the shared OTLP exporter retry loop checking MaxElapsedTime against the server-provided throttle instead of the delay it actually waits (the larger of throttle and exponential backoff), which let exporters sleep past their retry budget and send another export. Corrected the shared template and all six generated trace, metric, and log exporters (HTTP and gRPC), with 3 regression tests including a throttle-dominated case requested in review; merged with 50 passing CI checks.",
+  },
+  {
+    project: "pg-boss",
+    description: "Postgres-backed job queue for Node.js (4.1k GitHub stars)",
+    role: "Contributor",
+    prLabel: "Merged pull request #1025",
+    prHref: "https://github.com/timgit/pg-boss/pull/1025",
+    detail:
+      "Fixed dependents of a dead-lettered flow parent staying blocked forever after redrive() by moving dependency rows to the re-created job and flagging it as blocking in one SQL statement. Applied the same fix transactionally on the distributed path, with 4 regression tests (8 cases); merged with 15 passing CI checks.",
+  },
+];
 
 export const education = {
   degree: "BSc Computer Science",
