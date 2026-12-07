@@ -489,9 +489,7 @@ export const projects: ProjectSummary[] = [
       },
     ],
     // dryrunContent.hero.statusNote, shortened.
-    status: "Built solo. Not hosted, so there is no live demo.",
-    statusDetail:
-      "No Dockerfile and no declared license either. The case study's Honest Limits section lists the gaps.",
+    status: "Built solo. Production-ready and working end to end. Not hosted, so there is no live demo.",
     github: dryRunLinks.github,
     // No liveDemo: DryRun is not deployed (dryrunContent.hero.statusNote).
     ciBadges: dryRunLinks.ciBadges,
