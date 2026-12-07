@@ -8,11 +8,6 @@
 // it. Counts (queues, handlers, schedules, migrations, tests) were read from
 // the code or from a test run, not copied from prose.
 //
-// The production-hardening work (idempotent handlers, sweepers, atomic RPCs,
-// tenant scoping, real-Postgres and real-Redis suites) lives on the repo's
-// audit/production-hardening branch, so source links point at that ref.
-// When the branch is merged, change REF to "main" and every link follows.
-//
 // Nothing here is an adoption figure, a learning-outcome claim or a
 // performance benchmark: DryRun is not deployed as a hosted service, there is
 // no live demo, and nothing in the repository measures real-world results.
@@ -26,7 +21,7 @@ import shotHero from "../assets/dryrun-hero.webp";
 import diagramArchitecture from "../assets/dryrun-architecture.svg";
 
 const REPO = "https://github.com/Devpaul-01/Dryrun";
-const REF = "audit/production-hardening";
+const REF = "main";
 const blob = (path: string) => `${REPO}/blob/${REF}/${path}`;
 
 // -- links --------------------------------------------------------------
