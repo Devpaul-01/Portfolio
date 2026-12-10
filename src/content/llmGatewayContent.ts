@@ -80,7 +80,7 @@ export const hero = {
   subhead:
     "llm-gateway is a self-hostable Go reverse proxy between an application and twelve LLM providers. Change one thing, base_url, and the app gains automatic failover across models, providers and API keys; a correctness-first response cache; and per-project rate, concurrency and token-budget limits enforced atomically in Redis before any provider is contacted. It ships with a React admin console and a no-API-key demo mode that lets you kill the primary provider on purpose.",
   statusNote:
-    "Open source (MIT) and self-hosted. It is the AI routing layer behind StudyHub, which has real (though not yet consistent) traffic. I don't publish traffic figures for it here: the numbers on this page come from the test suite and a local demo harness against a mock upstream, and are labelled as such.",
+    "Open source (MIT) and self-hosted. It is the AI routing layer behind StudyHub, which has real (though not yet consistent) traffic. I don't publish traffic figures for it here: the numbers on this page come from the test suite and a local demo harness against a mock upstream, and are labelled as such. The live demo page is the exception: it reports real, measured results from the running gateway's failover scenario.",
   buildCommand:
     "docker compose -f docker-compose.yml -f docker-compose.demo.yml up --build",
   statusFootnote:
@@ -221,7 +221,7 @@ export const tour = {
       "The one credential the console asks for. The admin token is held only for the browser tab and compared in constant time on the server.",
   } as TourImage,
   provenance:
-    "All captures show demo data from a mock-upstream run, to document what the console renders. The live demo's 'Live' badge reflects whether the metrics endpoint has any recorded requests at all, not whether traffic is current, so a past demo run can still show as 'Live' later. None of this is production traffic.",
+    "The screenshots are captures from a mock-upstream run, taken to document what the console renders. The live demo page is different: it reads real, measured results from the running gateway's public metrics endpoint, not a mock-up or a hand-written sample. Those results come from running the README's failover scenario (the primary mock provider killed mid-run, the same traffic replayed), so they show failover behaviour rather than organic user traffic.",
   demoNote:
     "The console's public /demo page is the only view that needs no token: it renders the same metrics report from the public endpoint, and falls back to a recorded run of the failover demo, clearly labelled as recorded, if the live endpoint is unreachable.",
 };
@@ -568,8 +568,8 @@ export const limits = {
       body: "The proxied surface is POST /v1/chat/completions and GET /v1/models. There are no embeddings, image generation or other endpoints.",
     },
     {
-      title: "Self-hosted, with no published traffic figures",
-      body: "The gateway runs behind StudyHub, which has real (though not yet consistent) traffic, and it is not offered as a hosted service for third parties, so this page makes no uptime or adoption claims. The metrics shown are demo and test data.",
+      title: "Self-hosted, with no production traffic figures",
+      body: "The gateway runs behind StudyHub, which has real (though not yet consistent) traffic, and it is not offered as a hosted service for third parties, so this page makes no uptime or adoption claims. The live demo page shows real measured results from a running gateway, produced by the README's failover scenario rather than organic traffic; the screenshots and local benchmarks on this page are demo and test data.",
     },
   ],
 };
