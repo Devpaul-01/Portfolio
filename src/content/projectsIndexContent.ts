@@ -423,7 +423,7 @@ export const projects: ProjectSummary[] = [
     // llmGatewayContent.hero.statusNote, shortened.
     status: "Open source (MIT) and self-hosted.",
     statusDetail:
-      "Routes the AI calls for StudyHub, which has real (though not yet consistent) traffic. No traffic figures are published here; the numbers come from tests and a local mock-upstream demo.",
+      "Routes the AI calls for StudyHub, which has real (though not yet consistent) traffic. The live demo shows the gateway's production metrics; the other figures come from tests and a local mock-upstream demo.",
     github: llmGatewayLinks.github,
     liveDemo: llmGatewayLinks.liveDemo,
     ciBadge: llmGatewayLinks.ciBadge,
