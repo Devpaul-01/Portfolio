@@ -30,14 +30,6 @@ export default function StudyHubHero() {
           >
             View source on GitHub
           </a>
-          <a
-            href={links.liveDemo}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-sm border border-ink/20 px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink/50"
-          >
-            Live demo
-          </a>
           {links.ciBadges.map((ci) => (
             <a
               key={ci.label}

@@ -25,7 +25,6 @@ import studyhubReliabilityLockingReconciliation from "../assets/reliability-lock
 
 export const links = {
   github: "https://github.com/Devpaul-01/StudyHub",
-  liveDemo: "https://studyhub-two-psi.vercel.app/",
   architectureDoc:
     "https://github.com/Devpaul-01/StudyHub/blob/main/ARCHITECTURE.md",
   productDoc:

@@ -21,14 +21,6 @@ export default function StudyHubClosing() {
           >
             View source on GitHub
           </a>
-          <a
-            href={links.liveDemo}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-sm border border-ink/20 px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-ink/50"
-          >
-            Open the live demo
-          </a>
         </div>
       </div>
     </section>

@@ -293,7 +293,6 @@ export const projects: ProjectSummary[] = [
     ],
     status: studyHubHero.statusNote,
     github: studyHubLinks.github,
-    liveDemo: studyHubLinks.liveDemo,
     ciBadges: studyHubLinks.ciBadges,
   },
   {
