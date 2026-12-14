@@ -25,6 +25,8 @@ import { links as llmGatewayLinks } from "./llmGatewayContent";
 import { links as dryRunLinks } from "./dryrunContent";
 import { links as playAgentLinks } from "./playAgentContent";
 
+import { links as alibisLinks, hero as alibisHero, stats as alibisStats, stack as alibisStack } from "./alibisContent";
+
 import kithHeroImage from "../assets/dashboard-full-overview.webp";
 import studyHubHeroImage from "../assets/system-architecture.webp";
 import agentBrokerImage from "../assets/agent-broker-architecture.svg";
@@ -53,7 +55,8 @@ export interface ProjectSummary {
     | "foundersales"
     | "llm-gateway"
     | "dryrun"
-    | "play-agent";
+    | "play-agent"
+    | "small-alibis";
   index: string; // "01"
   featured: boolean;
   eyebrow: string;
@@ -90,7 +93,7 @@ export interface ProjectSummary {
 
 export const projectsSection = {
   eyebrow: "§00 PROJECTS",
-  heading: "Seven projects, built solo. Each one a different kind of hard.",
+  heading: "Eight projects, built solo. Each one a different kind of hard.",
   intro:
     "Short on time? Start with agent-broker and llm-gateway. Each case study covers the architecture, the decisions behind it, and the parts that are honestly not finished.",
 };
@@ -556,5 +559,26 @@ export const projects: ProjectSummary[] = [
       "The real-model CI step is nondeterministic and sandbox egress is not yet restricted. The case study's Honest Limits section lists the gaps.",
     github: playAgentLinks.github,
     ciBadges: playAgentLinks.ciBadges,
+  },
+  {
+    slug: "small-alibis",
+    index: "08",
+    featured: false,
+    eyebrow: "CASE STUDY 08",
+    title: "Archive of Small Alibis",
+    engineeringSubtitle: "Solver-Checked Deduction Game",
+    tagline:
+      "How I made a detective game judge a proof instead of a guess: a Z3 solver checks that every claim follows from the cited evidence and that no other history fits.",
+    summary: alibisHero.subhead,
+    image: alibisHero.image,
+    imageAlt: alibisHero.imageAlt,
+    stack: alibisStack,
+    highlights: [
+      { text: "The solver, not a language model, decides every verdict.", source: "stories.items[0]" },
+      { text: "The solution stays on the server; the browser only receives what the player has unlocked.", source: "stories.items[2]" },
+    ],
+    stats: alibisStats.map((s) => ({ ...s, source: s.label })),
+    github: alibisLinks.github,
+    ciBadges: alibisLinks.ciBadges,
   },
 ];

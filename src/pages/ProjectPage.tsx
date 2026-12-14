@@ -8,6 +8,7 @@ const FounderSalesProject = lazy(() => import("../projects/FounderSalesProject")
 const LlmGatewayProject = lazy(() => import("../projects/LlmGatewayProject"));
 const DryRunProject = lazy(() => import("../projects/DryRunProject"));
 const PlayAgentProject = lazy(() => import("../projects/PlayAgentProject"));
+const AlibisProject = lazy(() => import("../projects/AlibisProject"));
 import Contact from "../sections/Contact";
 import { contact, identity } from "../content/portfolioContent";
 import { projects } from "../content/projectsIndexContent";
@@ -19,6 +20,7 @@ import {
   llmGatewaySectionIds,
   dryRunSectionIds,
   playAgentSectionIds,
+  alibisSectionIds,
   type SectionEntry,
 } from "../content/sectionIds";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
@@ -30,7 +32,8 @@ type Slug =
   | "foundersales"
   | "llm-gateway"
   | "dryrun"
-  | "play-agent";
+  | "play-agent"
+  | "small-alibis";
 
 // One entry per case study. The Project components are the existing
 // fragments, unchanged; this map is the only place that pairs a route with
@@ -60,6 +63,10 @@ const registry: Record<
   "play-agent": {
     Component: PlayAgentProject,
     sectionIds: playAgentSectionIds,
+  },
+  "small-alibis": {
+    Component: AlibisProject,
+    sectionIds: alibisSectionIds,
   },
 };
 

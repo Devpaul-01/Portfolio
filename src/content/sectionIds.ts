@@ -136,3 +136,11 @@ export const playAgentSectionIds: SectionEntry[] = [
   { id: "playagent-limits", label: "§07 HONEST LIMITS" },
   { id: "playagent-closing", label: "§07 SOURCE" },
 ];
+
+export const alibisSectionIds: SectionEntry[] = [
+  { id: "alibis-hero", label: "§08 SMALL ALIBIS" },
+  { id: "alibis-tour", label: "§08 THE GAME" },
+  { id: "alibis-decisions", label: "§08 ENGINEERING DECISIONS" },
+  { id: "alibis-spoilers", label: "§08 AFTER SOLVING" },
+  { id: "alibis-limits", label: "§08 HONEST LIMITS" },
+];
