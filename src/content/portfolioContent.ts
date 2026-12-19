@@ -64,7 +64,7 @@ export const experience: {
       title: "AI Engineer",
       period: "Nov 2026 \u2013 Present",
       summary:
-        "Joined an AI engineering team that delivers AI solutions to clients on a request-driven basis.",
+        "Joined the AI engineering team, currently completing onboarding ahead of client-facing engineering assignments.",
     },
     {
       company: "BirthdayMessaging",
@@ -107,7 +107,7 @@ export const openSource = [
     prLabel: "Merged pull request #9632",
     prHref: "https://github.com/open-telemetry/opentelemetry-go/pull/9632",
     detail:
-      "Fixed the shared OTLP exporter retry loop checking MaxElapsedTime against the server-provided throttle instead of the delay it actually waits (the larger of throttle and exponential backoff), which let exporters sleep past their retry budget and send another export. Corrected the shared template and all six generated trace, metric, and log exporters (HTTP and gRPC), with 3 regression tests including a throttle-dominated case requested in review; merged with 50 passing CI checks.",
+      "Fixed the shared OTLP exporter retry loop checking MaxElapsedTime against the server-provided throttle instead of the delay it actually waits (the larger of throttle and exponential backoff), which let exporters sleep past their retry budget and send another export. Corrected the shared template and all six generated trace, metric, and log exporters (HTTP and gRPC), with 3 regression tests including a throttle-dominated case requested in review.",
   },
   {
     project: "pg-boss",
@@ -116,7 +116,7 @@ export const openSource = [
     prLabel: "Merged pull request #1025",
     prHref: "https://github.com/timgit/pg-boss/pull/1025",
     detail:
-      "Fixed dependents of a dead-lettered flow parent staying blocked forever after redrive() by moving dependency rows to the re-created job and flagging it as blocking in one SQL statement. Applied the same fix transactionally on the distributed path, with 4 regression tests (8 cases); merged with 15 passing CI checks.",
+      "Fixed dependents of a dead-lettered flow parent staying blocked forever after redrive() by moving dependency rows to the re-created job and flagging it as blocking in one SQL statement. Applied the same fix transactionally on the distributed path, with 4 regression tests (8 cases).",
   },
   {
     project: "Graphile Worker",
@@ -125,7 +125,7 @@ export const openSource = [
     prLabel: "Merged pull request #660",
     prHref: "https://github.com/graphile/worker/pull/660",
     detail:
-      "Fixed an unbounded heap leak (#658) where a module-level Map cache kept every run()'s options object reachable for the life of the process, by switching it to a WeakMap so entries are released together with their options. Reproduced about 12 KB of heap growth per run and confirmed it falls under 1 KB after the fix; merged with 26 passing CI checks.",
+      "Fixed an unbounded heap leak (#658) where a module-level Map cache kept every run()'s options object reachable for the life of the process, by switching it to a WeakMap so entries are released together with their options. Reproduced about 12 KB of heap growth per run and confirmed it falls under 1 KB after the fix.",
   },
 ];
 
